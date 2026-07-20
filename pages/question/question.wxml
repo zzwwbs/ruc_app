@@ -1,0 +1,21 @@
+<view wx:if="{{currentIndex < questions.length}}" class="question-container">
+  <view class="question-text">{{questions[currentIndex].text}}</view>
+  <view class="button-group">
+    <button
+      class="btn btn-yes"
+      disabled="{{processing}}"
+      bindtap="handleTap"
+      data-value="{{true}}"
+    >Yes</button>
+    <button
+      class="btn btn-no"
+      disabled="{{processing}}"
+      bindtap="handleTap"
+      data-value="{{false}}"
+    >No</button>
+  </view>
+</view>
+
+<view wx:else class="completion-container">
+  <text class="completion-text">Your answers have been saved. Task guidance is coming soon.</text>
+</view>
